@@ -37,8 +37,7 @@ def before_save(doc, method=None) -> None:
 
 
 def before_submit(doc, method=None) -> None:
-	if doc.docstatus != 0:
-		return
+	# Frappe sets docstatus to SUBMITTED before this hook runs (Document._submit).
 	apply_reimb_usd_lines(doc)
 	pair = find_pair_for_sales_invoice(doc)
 	if not pair:
